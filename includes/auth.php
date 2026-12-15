@@ -1,5 +1,5 @@
 <?php
-// includes/auth.php - session, auth helpers, single-admin authorization, CSRF
+// includes/auth.php - session, auth helpers, database-backed role authorization, CSRF
 if (session_status() === PHP_SESSION_NONE) {
     session_start([
         'cookie_httponly' => true,
@@ -7,8 +7,6 @@ if (session_status() === PHP_SESSION_NONE) {
         'use_strict_mode' => true,
     ]);
 }
-
-define('ADMIN_EMAIL', 'essamibrahim@fci.bu.edu.eg');
 
 function is_logged_in(): bool {
     return isset($_SESSION['user_id']) && (int)$_SESSION['user_id'] > 0;
@@ -42,7 +40,7 @@ function current_user(PDO $pdo): ?array {
         return $cachedUser;
     }
 
-    $stmt = $pdo->prepare('SELECT id, first_name, last_name, email, created_at FROM users WHERE id = ? LIMIT 1');
+    $stmt = $pdo->prepare('SELECT id, first_name, last_name, email, role, created_at FROM users WHERE id = ? LIMIT 1');
     $stmt->execute([$uid]);
     $user = $stmt->fetch();
 
@@ -61,7 +59,7 @@ function current_user(PDO $pdo): ?array {
 }
 
 /**
- * Strictly verify on the server whether the authenticated user is the sole administrator.
+ * Strictly verify on the server whether the authenticated user has role = 'admin' in MySQL.
  */
 function is_admin(?PDO $pdo = null): bool {
     if (!is_logged_in()) {
@@ -75,10 +73,7 @@ function is_admin(?PDO $pdo = null): bool {
         }
     }
     $user = current_user($pdo);
-    if (!$user || empty($user['email'])) {
-        return false;
-    }
-    return hash_equals(strtolower(ADMIN_EMAIL), strtolower(trim((string)$user['email'])));
+    return $user !== null && ($user['role'] ?? 'user') === 'admin';
 }
 
 /**
