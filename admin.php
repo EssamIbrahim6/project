@@ -153,7 +153,6 @@ $adminUser = current_user($pdo);
                 <ul class="navbar-nav align-items-center">
                     <li class="nav-item"><a class="nav-link" href="index.php">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="search.php">Search</a></li>
-                    <!-- <li class="nav-item"><a class="nav-link" href="map.php">Map View</a></li> -->
                     <li class="nav-item"><a class="nav-link" href="profile.php">Profile</a></li>
                     <li class="nav-item"><a class="nav-link active fw-semibold text-primary" href="admin.php"><i class="fa-solid fa-shield-halved me-1"></i>Admin</a></li>
                     <li class="nav-item ms-lg-3"><a class="btn btn-outline-danger rounded-pill px-4" href="logout.php">Logout</a></li>

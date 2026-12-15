@@ -201,11 +201,8 @@ function priceLabel(array $p): string {
                                     matching your criteria
                                 <?php endif; ?>
                             </p>
-                        <!-- </div>
-                        <a href="map.php<?php echo (($search !== '' || $property_type !== '' || $status !== '' || $min_price !== '' || $max_price !== '') ? '?' : '') . http_build_query(array_filter(['location'=>$search!==''?$search:null,'property_type'=>$property_type!==''?$property_type:null,'status'=>$status!==''?$status:null])); ?>" class="btn btn-outline-primary rounded-pill px-4">
-                            <i class="fa-solid fa-map-location-dot me-2"></i>View on Map
-                        </a>
-                    </div> -->
+                        </div>
+                    </div>
 
                     <div class="row g-4">
                         <?php if (empty($properties)): ?>
